@@ -6,13 +6,17 @@ $color: #35a8e0;
   }
 }
 
+// Lock scrolling (on both html and body, as either can be the scroll container) until the curtain opens.
+html:has(body:not(.open-curtain)),
 body:not(.open-curtain) {
-  overflow-y: hidden;
+  overflow: hidden;
 }
 
 .curtain-wrapper {
   display: block;
-  position: absolute;
+  // Fixed so the curtain always covers the viewport, even if the page was scrolled.
+  position: fixed;
+  z-index: 50;
   inset: 0;
   overflow-x: hidden;
   max-height: 200vh;

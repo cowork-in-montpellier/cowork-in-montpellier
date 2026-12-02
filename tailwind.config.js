@@ -11,6 +11,7 @@ module.exports = {
       primary: {
         ...colors.primary,
         DEFAULT: "#35a8e0",
+        dark: "#176e98",
       },
     },
     extend: {

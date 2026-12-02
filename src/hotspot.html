@@ -5,65 +5,90 @@ eleventyExcludeFromCollections: true
 with_curtain: true
 ---
 
-{% import "./macros/modal.njk" as modal %}
+<div class="w-full max-w-4xl py-12 mb-12 px-6">
+  <header class="text-center">
+    <h1 class="text-3xl lg:text-4xl font-display font-bold text-black leading-tight">
+      Le grand Internet s'ouvre à toi !
+    </h1>
+    <div class="w-24 h-2 bg-primary mt-6 mb-8 mx-auto"></div>
+    <p class="text-lg font-bold text-gray-700 text-opacity-75">Pas envie de te mettre au travail ? On t'invite à :</p>
+  </header>
 
-<div class="py-12 mb-12 px-6 text-xl prose">
-  <h1 class="text-center text-3xl lg:text-4xl mb-10 font-display font-bold leading-tight">
-    Le grand Internet s'ouvre à toi !
-  </h1>
-  <p class="text-center">Pas envie de te mettre au travail ? Nous t'invitons à :</p>
-  <ol>
-    <li>
-      <label>
-        <input type="checkbox" class="mr-2" /> Saluer le grand
-        <button x-data @click="$dispatch('modal-open', {id: 'lamacorne'})" class="underline">lamacorne</button>, notre
-        protecteur et bienfaiteur
-      </label>
-    </li>
-    <li>
-      <label
-        ><input type="checkbox" class="mr-2" /> Nous rejoindre sur
-        <a href="https://coworkinmtp.slack.com" target="_blank">Slack</a> si ça n'est pas déjà fait</label
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+    <a
+      href="https://coworkinmtp.slack.com"
+      target="_blank"
+      class="group flex flex-col border-2 border-primary rounded-2xl p-6 no-underline hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+    >
+      <i class="fa-brands fa-slack text-4xl text-primary-dark" aria-hidden="true"></i>
+      <h2 class="font-display font-bold text-xl text-primary-dark mt-4 mb-2">Nous rejoindre sur Slack</h2>
+      <p class="text-gray-700 flex-grow">Si ça n'est pas déjà fait : c'est là que tout se passe.</p>
+      <span class="mt-4 text-sm font-heading uppercase tracking-widest text-primary-dark">
+        Ouvrir Slack <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+      </span>
+    </a>
+
+    <a
+      href="https://network.coworkinmontpellier.org/sutom"
+      target="_blank"
+      class="group flex flex-col border-2 border-primary rounded-2xl p-6 no-underline hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+    >
+      <i class="fa-solid fa-table-cells text-4xl text-primary-dark" aria-hidden="true"></i>
+      <h2 class="font-display font-bold text-xl text-primary-dark mt-4 mb-2">Faire le SUTOM du jour</h2>
+      <p class="text-gray-700 flex-grow">Et compare tes résultats avec les autres coworkers !</p>
+      <span class="mt-4 text-sm font-heading uppercase tracking-widest text-primary-dark">
+        Jouer <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+      </span>
+    </a>
+
+    <!-- Morning card is the default (visible without JS); Alpine swaps it after 14h. -->
+    <div x-data="{ afternoon: new Date().getHours() >= 14 }" class="flex">
+      <a
+        x-show="!afternoon"
+        href="https://network.coworkinmontpellier.org/pause-dej"
+        target="_blank"
+        class="group flex flex-col w-full border-2 border-primary rounded-2xl p-6 no-underline hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2"
       >
-    </li>
-    <li>
-      <label>
-        <input type="checkbox" class="mr-2" />
-        Faire le <a href="https://sutom.nocle.fr" target="_blank">SUTOM</a> du jour (et partager ton score dans le canal
-        <a href="https://coworkinmtp.slack.com/archives/C05QCTM8VP0" target="_blank">#sutom-et-autres</a>)
-      </label>
-    </li>
-    <li>
-      <label x-data>
-        <input type="checkbox" class="mr-2" />
-        <span x-show="new Date().getHours() < 14">
-          Réfléchir à ce que tu pourrais bien manger ce midi et en discuter sur le canal
-          <a href="https://coworkinmtp.slack.com/archives/C1NJ9F013" target="_blank">#bouffe</a> dès 9h07 😁
+        <i class="fa-solid fa-utensils text-4xl text-primary-dark" aria-hidden="true"></i>
+        <h2 class="font-display font-bold text-xl text-primary-dark mt-4 mb-2">Penser au déjeuner</h2>
+        <p class="text-gray-700 flex-grow">À 9h07, il n'est pas trop tôt pour réfléchir où manger 😁</p>
+        <span class="mt-4 text-sm font-heading uppercase tracking-widest text-primary-dark">
+          Voir les options dans le quartier <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
         </span>
-        <span x-show="new Date().getHours() > 14">
-          Aller acheter des bières pour l'apéro et
-          <a href="https://coworkinmtp.slack.com/archives/CA9138ZC1" target="_blank">informer</a> les collègues qu'ils
-          vont bientôt devoir s'arrêter de travailler 😁
+      </a>
+      <a
+        x-cloak
+        x-show="afternoon"
+        href="https://coworkinmtp.slack.com/archives/CA9138ZC1"
+        target="_blank"
+        class="group flex flex-col w-full border-2 border-primary rounded-2xl p-6 no-underline hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+      >
+        <i class="fa-solid fa-beer-mug-empty text-4xl text-primary-dark" aria-hidden="true"></i>
+        <h2 class="font-display font-bold text-xl text-primary-dark mt-4 mb-2">Préparer l'apéro</h2>
+        <p class="text-gray-700 flex-grow">
+          Aller acheter des bières et prévenir les collègues qu'ils vont bientôt devoir s'arrêter de travailler 😁
+        </p>
+        <span class="mt-4 text-sm font-heading uppercase tracking-widest text-primary-dark">
+          Prévenir <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
         </span>
-      </label>
-    </li>
-    <li>
-      <label class="font-black"> <input type="checkbox" class="mr-2" /> T'impliquer dans la vie du lieu. </label>
-    </li>
-  </ol>
-  <p class="text-center">
+      </a>
+    </div>
+  </div>
+
+  <section class="mt-10 bg-primary-dark text-white rounded-2xl px-6 py-10 md:px-12 md:py-12 text-center">
+    <i class="fa-solid fa-people-group text-5xl" aria-hidden="true"></i>
+    <p class="mt-4 text-sm font-heading uppercase tracking-widest">Et surtout…</p>
+    <h2 class="font-display font-bold text-3xl lg:text-4xl leading-tight mt-2">T'impliquer dans la vie du lieu</h2>
+    <p class="text-lg mt-4 max-w-xl mx-auto">
+      Cowork'in est <strong>associatif</strong> : il tourne grâce aux coworkers. Un peu de temps, une idée, un coup de
+      main… N'hésite pas à prendre ta part !
+    </p>
     <a
       href="/commissions.html"
-      class="inline-block bg-primary text-white uppercase text-sm tracking-widest font-heading px-8 py-4 rounded-full no-underline"
+      class="inline-block mt-8 bg-white text-primary-dark uppercase text-sm tracking-widest font-heading px-8 py-4 rounded-full no-underline hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
       >Que puis-je faire ?</a
     >
-  </p>
-  <h2 class="text-center text-3xl lg:text-4xl mt-10 mb-0 font-display text-black leading-tight">Happy coworking!</h2>
+  </section>
+
+  <p class="text-center text-3xl lg:text-4xl mt-12 font-display font-bold text-black leading-tight">Happy coworking!</p>
 </div>
-
-<!-- prettier-ignore -->
-
-{% set lamacorneModalContent %}
-<h1 class="text-center">« Salut à toi, noble coworker ! »</h1>
-<img src="./images/lamacorne.png" class="mx-auto mb-0" />
-{% endset %} {{ modal.modal('lamacorne', lamacorneModalContent) }}
