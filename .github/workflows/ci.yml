@@ -1,0 +1,51 @@
+name: CI
+
+# Checks every pull request: the site must build, and dependencies must have no high or critical vulnerability.
+# Deployment stays in build.yml (push to master only).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Check generated pages
+        run: |
+          for page in index.html hotspot.html commissions.html 404.html; do
+            test -s "_site/$page" || { echo "::error::Missing _site/$page"; exit 1; }
+          done
+
+  audit:
+    name: Security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: npm audit (high and critical)
+        run: npm audit --audit-level=high
