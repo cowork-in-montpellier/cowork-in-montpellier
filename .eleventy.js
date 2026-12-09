@@ -1,4 +1,4 @@
-const htmlmin = require("html-minifier");
+const htmlmin = require("html-minifier-terser");
 const yaml = require("js-yaml");
 const markdownIt = require("markdown-it");
 const { markdownToTxt } = require("markdown-to-txt");
@@ -32,9 +32,9 @@ module.exports = (config) => {
   config.addDataExtension("yaml", (contents) => yaml.load(contents));
 
   // minify
-  config.addTransform("htmlmin", function (content, outputPath) {
-    if (outputPath.endsWith(".html")) {
-      let minified = htmlmin.minify(content, {
+  config.addTransform("htmlmin", async function (content, outputPath) {
+    if (outputPath && outputPath.endsWith(".html")) {
+      let minified = await htmlmin.minify(content, {
         useShortDoctype: true,
         removeComments: true,
         collapseWhitespace: true,
