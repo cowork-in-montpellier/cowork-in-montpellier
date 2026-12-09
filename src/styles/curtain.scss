@@ -1,4 +1,6 @@
 $color: #35a8e0;
+$color-dark: #176e98; // $color-dark
+$color-light: #8dceee; // $color-light
 
 @keyframes swing {
   50% {
@@ -61,7 +63,7 @@ body:not(.open-curtain) {
       padding: 0;
       height: 120vh;
       background-size: 100% 100%;
-      background: repeating-linear-gradient(to left, $color 4vw, darken($color, 20%) 12vw, lighten($color, 20%) 15vw);
+      background: repeating-linear-gradient(to left, $color 4vw, $color-dark 12vw, $color-light 15vw);
       transform-origin: 0 0%;
       transform: rotate(3deg);
       transition: transform 4s ease;
@@ -75,7 +77,7 @@ body:not(.open-curtain) {
       }
       &:nth-child(12) {
         width: 10vw;
-        background: repeating-linear-gradient(to left, $color 4vw, darken($color, 20%) 8vw, lighten($color, 20%) 10vw);
+        background: repeating-linear-gradient(to left, $color 4vw, $color-dark 8vw, $color-light 10vw);
       }
     }
   }
